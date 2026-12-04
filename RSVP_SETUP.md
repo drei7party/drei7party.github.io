@@ -66,3 +66,29 @@ Privacy note: children's first names only, not full names, are needed for birthd
 6. **Do not publish the spreadsheet**; public website displays only total children Yes and Maybe. Keep phone numbers and children's names private.
 
 **Critical deployment reminder:** Updating `google-apps-script/Code.gs` on GitHub does **not** automatically update Google's deployed Apps Script. After replacing the script content in Google Apps Script with the revised code, select **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**. This keeps the same /exec URL and ensures new confirmation/reminder emails show the confirmed 10:30 AM–12:30 PM schedule. Existing sent emails do not update retroactively.
+
+
+## Organizer: see, edit and delete guest RSVPs
+
+Open the **private Guest Dashboard** in the existing sheet:
+https://docs.google.com/spreadsheets/d/1BRIy0lFIcnPgFFin8N9bl_v4eINs4gwXpzlxyqFaoXk/edit#gid=2027010801
+
+The dashboard displays:
+- Number of children confirmed (not adults)
+- Number of children maybe
+- Families who have responded
+- Children's first names, response status and parents' contact details (private organizer only)
+
+To correct or delete a response, open the **RSVP** tab (source of truth):
+https://docs.google.com/spreadsheets/d/1BRIy0lFIcnPgFFin8N9bl_v4eINs4gwXpzlxyqFaoXk/edit#gid=2049952457
+
+- **Edit:** change the correct child's name(s) in column **E**, child count in **F**, or Yes/Maybe/No in **G**. Update F when changing E. Correcting an email in column C affects which address future edits match.
+- **Delete:** select the erroneous response's entire row number and use **Delete row**; do not merely clear one cell. The dashboard and website counts will update (the website refreshes roughly every 90 seconds or on reload).
+- **Guest self-correction:** a family can resubmit using the same parent email, and the web app updates the existing response instead of adding another.
+- **Privacy:** never publish the spreadsheet or share an editor link with guests. Give guests the public birthday website only.
+
+### Confirmed timing
+
+- Drei's actual birthday: Thursday, **January 7, 2027**. The website countdown ends at midnight UAE time on January 7.
+- Leo & Loona party: Friday, **January 8, 2027, 10:30 AM–12:30 PM**.
+- IMPORTANT: GitHub's `google-apps-script/Code.gs` source now contains the correct confirmed time, but updating the GitHub source does **not** change the already deployed Google Apps Script. In your Apps Script project, update `BIRTHDAY_DATE` and `BIRTHDAY_TIME` at the top of `Code.gs`, then **Deploy → Manage deployments → Edit → New version → Deploy** to ensure email confirmations/reminders show the new time. The web app `/exec` URL usually remains the same if you edit the existing deployment.
