@@ -1,33 +1,41 @@
-# Drei's 7th Birthday — Free RSVP setup
+# Drei's 7th Birthday — Connect private Google Sheet RSVPs
 
-**Public birthday site:** https://drei7party.github.io/  
-**Date:** Friday, January 8, 2027  
-**Place:** Leo & Loona Kids Park, Level 1, Yas Mall, Abu Dhabi  
-**Party time:** TBA
+**Birthday website:** https://drei7party.github.io/  
+**Party:** Friday, January 8, 2027, **around 5 PM (tentative)**  
+**Venue:** Leo & Loona Kids Park, Level 1, Yas Mall, Abu Dhabi
 
-## Recommended: Google Forms + Google Sheets
+This website now has a family RSVP form and an aggregate **children coming / children maybe** display. It deliberately DOES NOT accept submissions until you authorize a private Google Apps Script web app.
 
-1. At https://forms.google.com/ create a new form: **Drei's 7th Birthday RSVP**.
-2. Add the following questions:
-   - Will your family attend? **Yes / No / Maybe** (required, multiple choice)
-   - Parent/guardian name (required)
-   - Children's first names, separated by commas (required if attending)
-   - Number of children attending (required, number validation ≥ 0)
-   - Number of accompanying adults (required, number validation ≥ 0)
-   - Mobile number (required)
-   - Food allergies or dietary notes (optional)
-   - Can we email you a party reminder? **Yes / No** (required)
-3. In Form **Settings → Responses**, set **Collect email addresses → Responder input** so respondents can type their own email without requiring Google sign-in.
-4. Set **Send responders a copy of their response → Always** for automatic *response receipts*. These are not custom birthday confirmations.
-5. Publish your form and copy the public **Responder link** (not the edit URL). Do not make Form response summaries public.
-6. Open **Responses → Link to Sheets** and create a *private* response spreadsheet. Filter Yes / Maybe / No and sum child and adult counts.
-7. Provide the responder link to the website editor. In this repo's `index.html`, find `const DREI_RSVP_FORM_URL = "";` and replace the empty quotes with the published responder link. Commit to main. The RSVP button becomes active automatically.
+## One-time setup using your EXISTING Google spreadsheet (no new sheet required)
 
-## Confirmation and reminders
-- Google Forms can email the responder a copy of their answers when configured as above.
-- **Automated personalized confirmation emails and advance reminders are NOT configured by default.** Use a Google Apps Script connected to the response Sheet (or manually email consenting parents). Once the party's actual start time is confirmed, a reminder around January 6, 2027 is reasonable.
-- Keep children's names, phone numbers and family email addresses *only* in the private Google Form/Sheet, not in your public GitHub repository.
-- Send guests the single website link: https://drei7party.github.io/
+1. Open your existing Google RSVP spreadsheet while signed into its owner/editor account.
+2. Choose **Extensions → Apps Script**.
+3. Delete the default code in `Code.gs`, and paste the full code from this repository's **[google-apps-script/Code.gs](google-apps-script/Code.gs)**.
+4. Click **Save**. From the function dropdown at the top, select **setupRsvpSheet**, click **Run**, and approve the Google permission requests. This creates an **RSVP** tab inside your existing spreadsheet (and doesn't overwrite the other tabs).
+5. Click **Deploy → New deployment → Select type: Web app**. Set **Execute as: Me**, **Who has access: Anyone**. Click **Deploy** and authorize if asked.
+6. Copy the **Web app URL ending in `/exec`**. This is the only link needed to finish the website connection. You can send it in ChatGPT and the website can be updated directly, or replace the empty string in the website's `index.html` at `const DREI_RSVP_WEBAPP_URL = "";` and commit to main.
+7. To enable the **January 6, 2027 email reminder**, return to the Apps Script editor, select **installReminderTrigger**, click **Run**, and approve the permissions. This installs one daily trigger, but emails are sent only on January 6, 2027 to parents who opted in.
 
-## What the organizer needs to provide
-The only remaining piece needed to switch on RSVP is the Google Form's published **Responder link**. Send it in ChatGPT, and the site can be updated directly.
+### How RSVP works
+- Families select **Yes / Maybe / No**.
+- They enter children's first names (comma-separated). The website automatically calculates the **child count** — adults and nannies are NOT counted.
+- They provide a parent email and mobile number, with optional food allergies and optional email reminder permission.
+- Form responses are privately stored in the **RSVP** tab of your Google Sheet; the same parent email can update an RSVP, avoiding double-counting.
+- The website reads **only totals**: number of children coming and number of children maybe, and does NOT expose names, contact info or individual responses.
+- The Apps Script sends an automatic acknowledgement email from **your authorized Google account** where quotas allow. It references 5 PM as tentative, not confirmed.
+- The site verifies a receipt ID exists before telling visitors their RSVP was recorded.
+
+### Important privacy and reliability
+- **Keep your Google spreadsheet "General access" set to "Restricted."** Do not publish its rows or embed the response Sheet itself in the public website.
+- Google Sheets and Apps Script are hosted by Google; the source code in this repo has no spreadsheet ID, password, child names, or private contacts.
+- An Apps Script web app configured for "Anyone" permits public submissions (which is necessary for guests without Google sign-in). Basic rate controls and a hidden honeypot reduce bot submissions but cannot fully prevent abuse.
+- Mail sending has [Google Apps Script daily quotas](https://developers.google.com/apps-script/guides/services/quotas); an acknowledged submission could be saved even if email delivery fails. Check the RSVP spreadsheet if someone reports missing email.
+- Google can change Web App behavior, including anonymous access. Test with a parent/guest not signed into your Google account before distributing the invitation.
+- The live count is not connected until the Web app URL is added to index.html. Dashes (**—**), not fake counts, appear until then.
+- If the actual start time changes from ~5 PM, update the website countdown and `BIRTHDAY_TIME` in the Apps Script, then deploy a new Apps Script version.
+
+## Suggested columns
+The backend automatically creates:
+`Updated at (UAE)`, `Receipt ID`, `Parent email`, `Parent mobile`, `Children first names`, `Children count`, `RSVP`, `Notes`, `Reminder opted in`, `Confirmation emailed`, `Reminder emailed`.
+
+Privacy note: children's first names only, not full names, are needed for birthday coordination.

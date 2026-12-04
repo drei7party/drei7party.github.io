@@ -101,18 +101,61 @@
 @media(max-width:850px){.venue-intro{grid-template-columns:1fr}.venue-photos{grid-template-columns:1fr 1fr}.venue-photo:first-child{grid-column:span 2}.venue-footer{flex-direction:column;align-items:flex-start}}
 @media(max-width:560px){.venue-photos{grid-template-columns:1fr}.venue-photo:first-child{grid-column:auto}.venue-photo img{height:225px}.rsvp-fields{grid-template-columns:1fr}.venue-buttons a{flex:1;text-align:center}}
 
+
+/* Child-first RSVP form and live summary */
+.rsvp-family{max-width:980px;padding:clamp(20px,5vw,46px)}
+.rsvp-family h2{font-size:clamp(2.25rem,5vw,3.7rem)}
+.rsvp-family .sub{max-width:760px}
+.rsvp-tallies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;max-width:550px;margin:26px auto 9px}
+.rsvp-tally{display:flex;gap:4px;align-items:center;flex-direction:column;background:white;border-radius:22px;padding:17px;border:3px solid #d7e6b4;box-shadow:0 7px 0 rgba(30,94,53,.07)}
+.rsvp-tally.maybe{border-color:#eed18c}
+.rsvp-tally-icon{font-size:1.9rem}
+.rsvp-tally strong{font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.2;color:#27813a;font-variant-numeric:tabular-nums}
+.rsvp-tally.maybe strong{color:#aa7124}
+.rsvp-tally>span:last-child{font-weight:900;font-size:.92rem;color:#4d6651}
+.rsvp-stats-caption{font-size:.83rem;color:#64765d;margin:12px 0 30px}
+.rsvp-form{max-width:765px;margin:0 auto;text-align:left;display:grid;gap:20px}
+.rsvp-answers{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:11px}
+.rsvp-answers legend{font-size:1.06rem;font-weight:1000;margin-bottom:12px}
+.rsvp-answers label{position:relative;display:block;flex:1 1 170px;cursor:pointer}
+.rsvp-answers input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.rsvp-answers label span{display:block;text-align:center;background:#fff;border:2px solid #e7dca1;border-radius:17px;padding:14px 10px;font-weight:900;transition:background .18s,border-color .18s,transform .18s}
+.rsvp-answers input:checked+span{background:#e8f8d7;border-color:#298743;box-shadow:0 4px 0 #c1e5ad}
+.rsvp-answers input:focus-visible+span{outline:3px solid #27813a;outline-offset:3px}
+.rsvp-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.rsvp-field label{font-weight:1000;color:#286e37}
+.rsvp-field em,.rsvp-answers legend em{color:#c53128;font-style:normal}
+.rsvp-field input,.rsvp-field textarea{width:100%;border:2px solid #dfd8ac;background:#fffef9;border-radius:14px;padding:12px 13px;font-family:inherit;font-size:1rem;line-height:1.5;color:#193526;resize:vertical}
+.rsvp-field input:focus,.rsvp-field textarea:focus{outline:3px solid rgba(38,128,66,.22);border-color:#287f43}
+.rsvp-field small{font-size:.8rem;color:#64745b;line-height:1.5}
+.rsvp-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rsvp-auto-count{font-weight:900;font-size:.84rem;color:#2b783d;background:#ecf9e5;display:inline-block;align-self:flex-start;padding:6px 12px;border-radius:99px}
+.rsvp-extra{background:#fffef9;border-radius:15px;border:2px dashed #d8dfb5;padding:12px 14px}
+.rsvp-extra summary{font-weight:900;color:#476543;cursor:pointer}
+.rsvp-extra .rsvp-field{margin-top:14px}
+.rsvp-reminder{display:flex;align-items:center;gap:11px;cursor:pointer;font-size:.92rem;color:#425844;font-weight:800}
+.rsvp-reminder input{width:20px;height:20px;accent-color:#318245;flex-shrink:0}
+.rsvp-honey{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rsvp-submit{border:0;cursor:pointer;font-size:1.1rem;width:100%;padding:15px 25px}
+.rsvp-submit:disabled{cursor:not-allowed;background:#b4baaa;box-shadow:0 6px 0 #899282;color:#fff}
+.rsvp-feedback{font-size:.91rem;margin:0;text-align:center;color:#61725c;line-height:1.55}
+.rsvp-feedback.success{color:#236c33;font-weight:900}
+.rsvp-feedback.error{color:#a93a2e;font-weight:900}
+.rsvp-privacy{max-width:760px;margin:26px auto 0;font-size:.83rem;color:#69705c;line-height:1.65}
+@media(max-width:560px){.rsvp-field-grid{grid-template-columns:1fr}.rsvp-family{padding:24px 15px}.rsvp-answers label{flex-basis:100%}.rsvp-tallies{gap:9px}.rsvp-tally{padding:11px 5px}.rsvp-tally>span:last-child{font-size:.8rem}}
+
 </style>
 </head>
 <body>
 <header class="nav"><div class="wrap"><a class="brand" href="#home">🐛 Drei Turns 7</a><nav class="links"><a href="#details">Details</a><a href="#venue">Venue</a><a href="#grace">Seven Years of Grace</a><a href="#dress">Dress Code</a><a href="#journey">Journey</a><a href="#rsvp">RSVP</a></nav></div></header>
 <main id="home">
-<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">A colorful storybook celebration · Seven Years of Grace</div><h1>Drei's Very Hungry <span class="seven">7th</span> Birthday</h1><p class="lead">Six wonderful years of growing, learning and laughter… and now Drei is turning <strong>SEVEN!</strong></p><div class="chips"><span class="chip">📅 Friday, January 8, 2027</span><span class="chip">📍 Leo & Loona · Yas Mall</span><span class="chip">⏰ Time: To Be Announced</span></div><div class="buttons"><a class="btn red" href="#venue">See the Venue</a><a class="btn yellow" href="#rsvp">RSVP</a></div></div><div class="art"><figure class="portrait"><img id="dreiImg" alt="Colorful caricature of Drei wearing glasses"><figcaption class="tag">Almost 7! ✨</figcaption></figure><img class="hero-caterpillar" src="assets/caterpillar-story.webp" alt="Colorful painted green caterpillar with a red head" width="1050" height="653" fetchpriority="high"><div class="branch"></div></div></div></section>
-<section class="section count-sec center"><div class="wrap"><div class="eyebrow">Drei's big day begins in…</div><h2>Countdown to Seven</h2><p class="sub">Counting down to January 8 in the UAE.</p><div class="countdown"><div class="fruit f1"><strong id="days">--</strong><span>Days</span></div><div class="fruit f2"><strong id="hours">--</strong><span>Hours</span></div><div class="fruit f3"><strong id="minutes">--</strong><span>Minutes</span></div><div class="fruit f4"><strong id="seconds">--</strong><span>Seconds</span></div></div></div></section>
+<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">A colorful storybook celebration · Seven Years of Grace</div><h1>Drei's Very Hungry <span class="seven">7th</span> Birthday</h1><p class="lead">Six wonderful years of growing, learning and laughter… and now Drei is turning <strong>SEVEN!</strong></p><div class="chips"><span class="chip">📅 Friday, January 8, 2027</span><span class="chip">📍 Leo & Loona · Yas Mall</span><span class="chip">⏰ Around 5 PM · tentative</span></div><div class="buttons"><a class="btn red" href="#venue">See the Venue</a><a class="btn yellow" href="#rsvp">RSVP</a></div></div><div class="art"><figure class="portrait"><img id="dreiImg" alt="Colorful caricature of Drei wearing glasses"><figcaption class="tag">Almost 7! ✨</figcaption></figure><img class="hero-caterpillar" src="assets/caterpillar-story.webp" alt="Colorful painted green caterpillar with a red head" width="1050" height="653" fetchpriority="high"><div class="branch"></div></div></div></section>
+<section class="section count-sec center"><div class="wrap"><div class="eyebrow">Drei's big day begins in…</div><h2>Countdown to Seven</h2><p class="sub">Counting down to a tentative 5:00 PM start on January 8 (UAE time).</p><div class="countdown"><div class="fruit f1"><strong id="days">--</strong><span>Days</span></div><div class="fruit f2"><strong id="hours">--</strong><span>Hours</span></div><div class="fruit f3"><strong id="minutes">--</strong><span>Minutes</span></div><div class="fruit f4"><strong id="seconds">--</strong><span>Seconds</span></div></div></div></section>
 <section class="section details center" id="details">
 <div class="wrap"><div class="eyebrow">Save the date</div><h2>The adventure has a new home!</h2><p class="sub">We're celebrating Drei's seventh birthday in a colorful indoor play park. The venue is confirmed, with the party time to follow.</p>
 <div class="cards">
 <article class="card"><div class="icon">🗓️</div><h3>Date</h3><p>Friday<br><strong>January 8, 2027</strong></p></article>
-<article class="card"><div class="icon">⏰</div><h3>Party Time</h3><p><strong>To Be Announced</strong><br>We'll update the invitation when the time is final.</p></article>
+<article class="card"><div class="icon">⏰</div><h3>Party Time</h3><p><strong>Around 5:00 PM</strong><br>Tentative · exact start time to be confirmed</p></article>
 <article class="card"><div class="icon">📍</div><h3>Venue</h3><p><strong>Leo &amp; Loona Kids Park</strong><br>First Floor, Yas Mall<br>Yas Island, Abu Dhabi</p><a class="venue-inline" href="#venue">Photos &amp; directions ↓</a></article>
 </div></div></section>
 <section class="section venue-section" id="venue">
@@ -123,7 +166,7 @@
 <figure class="venue-photo"><img src="https://d2z0yci0zsgoy6.cloudfront.net/activities/leo-loona-kids-park-abu-dhabi-4.jpg" alt="Leo and Loona indoor play areas" loading="lazy"><figcaption>Adventure around every corner <a href="https://www.familyaction.ae/activity/leo-loona-kids-park-abu-dhabi" target="_blank" rel="noopener noreferrer">Photo: Family Action</a></figcaption></figure>
 <figure class="venue-photo"><img src="https://hello-park.io/media/pages/projects/leo-loona/2061c7b571-1748351682/img_1680-uluchsheno-um.-shuma-krupnyi-razmer.jpeg" alt="Colorful birthday party room at Leo and Loona" loading="lazy"><figcaption>Party-room inspiration <a href="https://hello-park.io/en/projects/leo-loona" target="_blank" rel="noopener noreferrer">Photo: Hello Park</a></figcaption></figure>
 </div>
-<div class="venue-footer"><p>🎈 <strong>Venue confirmed!</strong> The exact party time and room are still to be announced. Photos illustrate the park; our actual setup may differ.</p><div class="venue-buttons"><a class="btn red" href="https://maps.app.goo.gl/TgmMmjQ1VurzA6Gt9" target="_blank" rel="noopener noreferrer">📍 Directions</a><a class="btn yellow" href="https://leoloona.ae/yasmall/" target="_blank" rel="noopener noreferrer">About the Park</a></div></div>
+<div class="venue-footer"><p>🎈 <strong>Venue confirmed!</strong> The party is tentatively planned for around 5 PM. Exact time and room will be confirmed. Photos illustrate the park; our actual setup may differ.</p><div class="venue-buttons"><a class="btn red" href="https://maps.app.goo.gl/TgmMmjQ1VurzA6Gt9" target="_blank" rel="noopener noreferrer">📍 Directions</a><a class="btn yellow" href="https://leoloona.ae/yasmall/" target="_blank" rel="noopener noreferrer">About the Park</a></div></div>
 </div></section>
 <section class="section grace-section" id="grace" aria-labelledby="grace-title">
   <div class="wrap">
@@ -142,18 +185,45 @@
 <section class="section dress" id="dress"><div class="wrap dress-grid"><div><div class="eyebrow">Come dressed for the garden</div><h2>Colorful Caterpillar Garden</h2><p style="font-size:1.18rem;line-height:1.65">Wear bright, playful colors inspired by fruit, leaves, flowers and butterflies.</p><div class="palette"><span>❤️ Red</span><span>💚 Green</span><span>💛 Yellow</span><span>💙 Blue</span><span>🧡 Orange</span><span>💜 Purple</span></div><p>Fruit prints, florals, leafy patterns and colorful accessories are welcome. Costumes are optional—bright and cheerful is perfect!</p></div><div class="outfits"><div class="outfit">👕</div><div class="outfit">👗</div><div class="outfit">🌿</div><div class="outfit">🍓</div><div class="outfit">🦋</div><div class="outfit">🍊</div></div></div></section>
 <section class="section journey center" id="journey"><div class="wrap"><div class="eyebrow">Drei's journey to 7</div><h2>Seven years of growing</h2><p class="sub">Every year brought something new—and the biggest little adventure is just beginning.</p><div class="timeline"><div class="step"><b>1</b><small>Wonder</small></div><div class="step"><b>2</b><small>Curiosity</small></div><div class="step"><b>3</b><small>Laughter</small></div><div class="step"><b>4</b><small>Play</small></div><div class="step"><b>5</b><small>Friends</small></div><div class="step"><b>6</b><small>Adventure</small></div><div class="step"><b>7</b><small>Birthday!</small></div></div></div></section>
 <section class="section rsvp" id="rsvp">
-<div class="wrap"><div class="rsvp-box rsvp-box-new"><div class="eyebrow">Come celebrate with Drei!</div><h2>We'd love to see you there</h2>
-<p class="sub">One RSVP per family. Just tell us which children are coming and how many adults will accompany them—no need to list every adult's name.</p>
-<div class="rsvp-fields">
-<div><span>👨‍👩‍👧</span><strong>Parent &amp; children</strong><small>One parent/guardian name, plus children's first names</small></div>
-<div><span>🔢</span><strong>Number attending</strong><small>Number of children and number of adults</small></div>
-<div><span>📧</span><strong>Contact details</strong><small>Parent's mobile number and email address</small></div>
-<div><span>✉️</span><strong>Your RSVP</strong><small>Yes / No / Maybe, with optional dietary notes</small></div>
+<div class="wrap">
+<div class="rsvp-box rsvp-family">
+ <div class="eyebrow">A little invitation for your family 🐛</div>
+ <h2>Will your little ones join Drei?</h2>
+ <p class="sub">We're arranging the children's celebration at Leo &amp; Loona. <strong>Only the number of children matters for the booking.</strong> No adult headcount needed — a parent or nanny can accompany them.</p>
+
+ <div class="rsvp-tallies" aria-label="Birthday RSVP live children headcounts">
+   <div class="rsvp-tally yes"><span class="rsvp-tally-icon">🎉</span><strong id="confirmedKids">—</strong><span>children coming</span></div>
+   <div class="rsvp-tally maybe"><span class="rsvp-tally-icon">🌟</span><strong id="maybeKids">—</strong><span>children maybe</span></div>
+ </div>
+ <p class="rsvp-stats-caption" id="rsvpStatsNote">Live child counts will appear after RSVPs are connected.</p>
+
+ <form id="dreiRsvpForm" class="rsvp-form" autocomplete="on">
+   <fieldset class="rsvp-answers">
+     <legend>Can your child or children attend? <em>*</em></legend>
+     <label><input type="radio" name="attendance" value="Yes" required><span>🎈 Yes, we're coming!</span></label>
+     <label><input type="radio" name="attendance" value="Maybe" required><span>💛 Maybe</span></label>
+     <label><input type="radio" name="attendance" value="No" required><span>🌿 Sorry, can't make it</span></label>
+   </fieldset>
+   <div class="rsvp-field" id="rsvpChildrenBlock">
+     <label for="rsvpChildren">Children's first names <em>*</em></label>
+     <textarea id="rsvpChildren" name="children" rows="2" placeholder="e.g. Alex, Sam" required maxlength="380"></textarea>
+     <small>Separate each child's first name with a comma. We'll count them automatically.</small>
+     <div class="rsvp-auto-count" id="rsvpAutoCount">0 children listed</div>
+   </div>
+   <div class="rsvp-field-grid">
+     <div class="rsvp-field"><label for="rsvpEmail">Parent's email <em>*</em></label><input id="rsvpEmail" name="email" type="email" autocomplete="email" placeholder="parent@email.com" required maxlength="160"></div>
+     <div class="rsvp-field"><label for="rsvpMobile">Parent's mobile <em>*</em></label><input id="rsvpMobile" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+971 50 123 4567" required maxlength="30"></div>
+   </div>
+   <details class="rsvp-extra"><summary>Food allergies or a note? (optional)</summary><div class="rsvp-field"><label for="rsvpNotes">Food allergies / message</label><textarea id="rsvpNotes" name="notes" rows="2" maxlength="450" placeholder="Anything we should know about your child?"></textarea></div></details>
+   <label class="rsvp-reminder"><input type="checkbox" name="reminder" id="rsvpRemind"><span>Email me one party reminder before January 8.</span></label>
+   <div class="rsvp-honey" aria-hidden="true"><label for="rsvpWebsite">Leave this blank</label><input type="text" name="website" id="rsvpWebsite" autocomplete="off" tabindex="-1"></div>
+   <button class="btn red rsvp-submit" id="rsvpSubmit" type="submit" disabled>RSVP opening soon</button>
+   <p class="rsvp-feedback" id="rsvpFeedback" role="status" aria-live="polite">Private Google Sheets connection being set up. We haven't started collecting RSVPs yet.</p>
+ </form>
+ <p class="rsvp-privacy">🔒 Only total numbers of children are shown publicly. Their names, your phone number and email will be stored privately for this birthday celebration. You'll be able to update your RSVP using the same email.</p>
 </div>
-<div id="rsvpPending"><span class="coming">💌 RSVP form opening soon</span><p class="rsvp-note">We're connecting a private RSVP form that will track each family's response. Return to this same link to RSVP.</p></div>
-<div id="rsvpActive" hidden><a class="btn red" id="rsvpFormLink" href="#" target="_blank" rel="noopener noreferrer">💌 RSVP for Drei's Party</a><p class="rsvp-note">One response per family. You'll receive a copy of your answers once the form's email receipts are enabled.</p></div>
-<p class="rsvp-privacy">🔒 Children's names and parents' contact information will be collected privately—not posted on this website. Email receipts and reminders still need to be configured.</p>
-</div></div></section>
+</div>
+</section>
 <section class="section finale power-finale" id="metamorphosis">
  <div class="wrap">
   <span class="power-label">⚡ LEVEL 7 UNLOCKED ⚡</span>
@@ -177,14 +247,140 @@
 </main><footer class="footer"><div class="wrap"><span>Made with ❤️ for Drei's 7th Birthday</span><span>January 8, 2027</span></div></footer>
 <script>
 (async()=>{try{const parts=await Promise.all([1,2,3,4].map(n=>fetch(`assets/drei-${n}.txt`).then(r=>r.text())));document.getElementById('dreiImg').src='data:image/webp;base64,'+parts.join('')}catch(e){console.error(e)}})();
-const target=new Date('2027-01-08T00:00:00+04:00').getTime();function tick(){const d=target-Date.now();if(d<=0){['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='00');return}document.getElementById('days').textContent=Math.floor(d/86400000);document.getElementById('hours').textContent=String(Math.floor(d%86400000/3600000)).padStart(2,'0');document.getElementById('minutes').textContent=String(Math.floor(d%3600000/60000)).padStart(2,'0');document.getElementById('seconds').textContent=String(Math.floor(d%60000/1000)).padStart(2,'0')}tick();setInterval(tick,1000);
+const target=new Date('2027-01-08T17:00:00+04:00').getTime();function tick(){const d=target-Date.now();if(d<=0){['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='00');return}document.getElementById('days').textContent=Math.floor(d/86400000);document.getElementById('hours').textContent=String(Math.floor(d%86400000/3600000)).padStart(2,'0');document.getElementById('minutes').textContent=String(Math.floor(d%3600000/60000)).padStart(2,'0');document.getElementById('seconds').textContent=String(Math.floor(d%60000/1000)).padStart(2,'0')}tick();setInterval(tick,1000);
 
-/* Organizer-only configuration. Set the public Google Forms responder URL after creating the form. */
-const DREI_RSVP_FORM_URL = "";
-if (DREI_RSVP_FORM_URL && /^https:\/\/(?:docs\.google\.com\/forms|forms\.gle)\//.test(DREI_RSVP_FORM_URL)) {
- document.getElementById('rsvpFormLink').href = DREI_RSVP_FORM_URL;
- document.getElementById('rsvpPending').hidden = true;
- document.getElementById('rsvpActive').hidden = false;
+
+/**
+ * Private Google Apps Script web app URL (ends in /exec).
+ * Until the script is deployed, registration deliberately stays closed.
+ * No guest information is ever stored in GitHub Pages or browser storage.
+ */
+const DREI_RSVP_WEBAPP_URL = "";
+const rsvpForm=document.getElementById('dreiRsvpForm');
+const submitBtn=document.getElementById('rsvpSubmit');
+const feedback=document.getElementById('rsvpFeedback');
+const childrenInput=document.getElementById('rsvpChildren');
+const childrenBlock=document.getElementById('rsvpChildrenBlock');
+const childrenCounter=document.getElementById('rsvpAutoCount');
+const mobileInput=document.getElementById('rsvpMobile');
+const rsvpReady=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(DREI_RSVP_WEBAPP_URL);
+function countedNames(){
+ return childrenInput.value.split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean);
 }
+function refreshChildCounter(){
+ const n=countedNames().length;
+ childrenCounter.textContent=n+' '+(n===1?'child':'children')+' listed';
+}
+function updateAttendanceFields(){
+ const state=rsvpForm.querySelector('input[name="attendance"]:checked')?.value;
+ const needsNames=state!=='No';
+ childrenBlock.hidden=!needsNames;
+ childrenInput.required=needsNames;
+ mobileInput.required=needsNames;
+ if(state==='No')childrenCounter.textContent='0 children';
+ else refreshChildCounter();
+}
+childrenInput.addEventListener('input',refreshChildCounter);
+rsvpForm.querySelectorAll('input[name="attendance"]').forEach(x=>x.addEventListener('change',updateAttendanceFields));
+function setRsvpFeedback(msg,level=''){
+ feedback.className='rsvp-feedback'+(level?' '+level:'');
+ feedback.textContent=msg;
+}
+/* Count and receipt queries use JSONP because Apps Script ContentService
+   redirects to googleusercontent.com and does not expose custom CORS headers.
+   Only public totals or a random receipt's existence are returned. */
+function rsvpJsonp(action,params={},timeout=9000){
+ return new Promise((resolve,reject)=>{
+  const cb='dreiRsvp_cb_'+Math.random().toString(36).slice(2,14);
+  const script=document.createElement('script');
+  let settled=false;
+  const timer=setTimeout(()=>finish(new Error('RSVP service timed out')),timeout);
+  function finish(value,isSuccess=false){
+   if(settled)return;
+   settled=true;clearTimeout(timer);script.remove();delete window[cb];
+   if(isSuccess)resolve(value);else reject(value);
+  }
+  window[cb]=data=>finish(data,true);
+  script.onerror=()=>finish(new Error('Unable to connect to RSVP service'));
+  const url=new URL(DREI_RSVP_WEBAPP_URL);
+  url.searchParams.set('action',action);
+  url.searchParams.set('callback',cb);
+  Object.entries(params).forEach(([k,v])=>url.searchParams.set(k,String(v)));
+  url.searchParams.set('_',Date.now().toString());
+  script.src=url.toString();
+  document.head.appendChild(script);
+ });
+}
+async function refreshRsvpCounts(){
+ if(!rsvpReady)return;
+ try{
+  const d=await rsvpJsonp('counts');
+  if(!Number.isFinite(Number(d.coming))||!Number.isFinite(Number(d.maybe)))throw Error('Missing numbers');
+  document.getElementById('confirmedKids').textContent=Number(d.coming);
+  document.getElementById('maybeKids').textContent=Number(d.maybe);
+  document.getElementById('rsvpStatsNote').textContent='Live child headcount · Updated automatically';
+ }catch(e){
+  document.getElementById('rsvpStatsNote').textContent='Headcount temporarily unavailable · Your RSVP form may still work';
+ }
+}
+function delay(ms){return new Promise(ok=>setTimeout(ok,ms))}
+async function waitForReceipt(id){
+ for(const wait of [900,1500,2300,3500,4500]){
+  await delay(wait);
+  try{const data=await rsvpJsonp('status',{id},7500);if(data.received===true)return true}catch(e){}
+ }
+ return false;
+}
+if(rsvpReady){
+ submitBtn.disabled=false;
+ submitBtn.textContent='💌 Send our RSVP';
+ setRsvpFeedback('Your RSVP will be stored privately. We will email you a confirmation when it is received.');
+ refreshRsvpCounts();
+ setInterval(refreshRsvpCounts,90000);
+}
+rsvpForm.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!rsvpReady){setRsvpFeedback('RSVP registration is not connected yet. Please return when the form is activated.','error');return;}
+ const status=rsvpForm.querySelector('input[name="attendance"]:checked')?.value;
+ if(!status){setRsvpFeedback('Please select Yes, Maybe or No.','error');return;}
+ const names=status==='No'?[]:countedNames();
+ if(status!=='No'&&(names.length===0||names.length>12)){
+  setRsvpFeedback('Please list between 1 and 12 children, separated by commas.','error');
+  childrenInput.focus();return;
+ }
+ if(!rsvpForm.reportValidity())return;
+ const id=(typeof crypto!=='undefined'&&crypto.randomUUID)?crypto.randomUUID().replace(/-/g,''):'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,15);
+ const payload={
+  receiptId:id,
+  attendance:status,
+  children:names.join(', '),
+  email:document.getElementById('rsvpEmail').value.trim(),
+  phone:mobileInput.value.trim(),
+  notes:document.getElementById('rsvpNotes').value.trim(),
+  reminder:document.getElementById('rsvpRemind').checked,
+  honey:document.getElementById('rsvpWebsite').value
+ };
+ submitBtn.disabled=true;submitBtn.textContent='Sending your RSVP…';
+ setRsvpFeedback('Sending securely to the family RSVP spreadsheet and checking for confirmation…');
+ try{
+  await fetch(DREI_RSVP_WEBAPP_URL,{
+   method:'POST',mode:'no-cors',redirect:'follow',
+   headers:{'Content-Type':'text/plain;charset=utf-8'},
+   body:JSON.stringify(payload)
+  });
+  const received=await waitForReceipt(id);
+  if(!received)throw Error('RSVP not verified');
+  rsvpForm.reset();
+  updateAttendanceFields();
+  submitBtn.textContent='💌 Send our RSVP';
+  setRsvpFeedback('✅ RSVP saved! A confirmation email should arrive soon. Need to change plans? Submit again using the same email.','success');
+  refreshRsvpCounts();
+ }catch(err){
+  submitBtn.textContent='💌 Try sending again';
+  setRsvpFeedback('We could not verify this RSVP in the spreadsheet. Please check your email for a confirmation before trying again.','error');
+ }finally{submitBtn.disabled=false}
+});
+updateAttendanceFields();
+
 </script>
 </body></html>
