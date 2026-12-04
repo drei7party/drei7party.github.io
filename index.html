@@ -74,14 +74,57 @@
 .grace-reference{font-size:.86rem;color:#9b5d21;letter-spacing:.19em;font-weight:1000;margin:20px 0}
 .grace-tail{margin:20px 0 0;font-size:1rem;color:#6b6044}
 
+
+/* Venue photographs and private RSVP integration */
+.venue-section{background:#fffdf5;position:relative;overflow:hidden}
+.venue-intro{display:grid;grid-template-columns:1.6fr 1fr;gap:30px;align-items:center;margin-bottom:30px}
+.venue-intro h2{font-size:clamp(2.4rem,4.8vw,4.2rem);line-height:1.06;letter-spacing:-.045em;color:#22733a;margin:13px 0}
+.venue-intro h2 em{font-style:normal;color:#e7473c}
+.venue-intro p{font-size:1.1rem;line-height:1.65}
+.venue-address{background:#fff7d7;border:3px dashed #e4c759;border-radius:23px;padding:25px 18px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+.venue-address span{font-size:2.1rem}.venue-address strong{font-size:1.22rem;color:#257439}.venue-address small{font-size:.96rem;line-height:1.6}
+.venue-photos{display:grid;grid-template-columns:1.15fr .95fr .95fr;gap:17px}
+.venue-photo{margin:0;border:5px solid white;border-radius:24px;overflow:hidden;box-shadow:0 12px 28px rgba(61,88,52,.13);min-width:0;background:#d5e5cc}
+.venue-photo img{display:block;width:100%;height:245px;object-fit:cover;transition:transform .4s}.venue-photo:hover img{transform:scale(1.04)}
+.venue-photo figcaption{background:white;padding:12px 14px;min-height:70px;font-weight:900;color:#276b3b}
+.venue-photo figcaption a{display:block;font-size:.7rem;font-weight:500;color:#777;text-decoration:underline;margin-top:6px}
+.venue-footer{display:flex;gap:20px;align-items:center;justify-content:space-between;background:#edf7dc;border:2px dashed #c3d59a;border-radius:22px;padding:21px 23px;margin-top:26px}
+.venue-footer p{margin:0;max-width:580px;line-height:1.55}
+.venue-buttons{display:flex;gap:12px;flex-wrap:wrap;flex-shrink:0}
+.venue-inline{color:#28743b;font-weight:900;display:inline-block;margin-top:7px}
+.rsvp-box-new{max-width:970px}.rsvp-box-new h2{font-size:clamp(2.2rem,4.5vw,3.7rem)}
+.rsvp-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:24px auto;max-width:750px;text-align:left}
+.rsvp-fields>div{padding:17px 14px;border-radius:18px;background:white;border:2px solid #ecdfa3;display:grid;grid-template-columns:38px auto;column-gap:8px;align-items:center}
+.rsvp-fields span{grid-row:span 2;font-size:1.7rem}.rsvp-fields strong{color:#246b38}.rsvp-fields small{color:#646f65;line-height:1.45}
+.rsvp-note{font-size:.91rem;color:#5b6b57;line-height:1.5;margin:15px auto}
+.rsvp-privacy{font-size:.82rem;line-height:1.6;max-width:720px;margin:22px auto 0;color:#716f54}
+@media(max-width:850px){.venue-intro{grid-template-columns:1fr}.venue-photos{grid-template-columns:1fr 1fr}.venue-photo:first-child{grid-column:span 2}.venue-footer{flex-direction:column;align-items:flex-start}}
+@media(max-width:560px){.venue-photos{grid-template-columns:1fr}.venue-photo:first-child{grid-column:auto}.venue-photo img{height:225px}.rsvp-fields{grid-template-columns:1fr}.venue-buttons a{flex:1;text-align:center}}
+
 </style>
 </head>
 <body>
-<header class="nav"><div class="wrap"><a class="brand" href="#home">🐛 Drei Turns 7</a><nav class="links"><a href="#details">Details</a><a href="#grace">Seven Years of Grace</a><a href="#dress">Dress Code</a><a href="#journey">Journey</a><a href="#rsvp">RSVP</a></nav></div></header>
+<header class="nav"><div class="wrap"><a class="brand" href="#home">🐛 Drei Turns 7</a><nav class="links"><a href="#details">Details</a><a href="#venue">Venue</a><a href="#grace">Seven Years of Grace</a><a href="#dress">Dress Code</a><a href="#journey">Journey</a><a href="#rsvp">RSVP</a></nav></div></header>
 <main id="home">
-<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">A colorful storybook celebration · Seven Years of Grace</div><h1>Drei's Very Hungry <span class="seven">7th</span> Birthday</h1><p class="lead">Six wonderful years of growing, learning and laughter… and now Drei is turning <strong>SEVEN!</strong></p><div class="chips"><span class="chip">📅 Friday, January 8, 2027</span><span class="chip">📍 Venue: To Be Announced</span><span class="chip">⏰ Time: To Be Announced</span></div><div class="buttons"><a class="btn red" href="#details">Party Details</a><a class="btn yellow" href="#rsvp">RSVP</a></div></div><div class="art"><figure class="portrait"><img id="dreiImg" alt="Colorful caricature of Drei wearing glasses"><figcaption class="tag">Almost 7! ✨</figcaption></figure><img class="hero-caterpillar" src="assets/caterpillar-story.webp" alt="Colorful painted green caterpillar with a red head" width="1050" height="653" fetchpriority="high"><div class="branch"></div></div></div></section>
+<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">A colorful storybook celebration · Seven Years of Grace</div><h1>Drei's Very Hungry <span class="seven">7th</span> Birthday</h1><p class="lead">Six wonderful years of growing, learning and laughter… and now Drei is turning <strong>SEVEN!</strong></p><div class="chips"><span class="chip">📅 Friday, January 8, 2027</span><span class="chip">📍 Leo & Loona · Yas Mall</span><span class="chip">⏰ Time: To Be Announced</span></div><div class="buttons"><a class="btn red" href="#venue">See the Venue</a><a class="btn yellow" href="#rsvp">RSVP</a></div></div><div class="art"><figure class="portrait"><img id="dreiImg" alt="Colorful caricature of Drei wearing glasses"><figcaption class="tag">Almost 7! ✨</figcaption></figure><img class="hero-caterpillar" src="assets/caterpillar-story.webp" alt="Colorful painted green caterpillar with a red head" width="1050" height="653" fetchpriority="high"><div class="branch"></div></div></div></section>
 <section class="section count-sec center"><div class="wrap"><div class="eyebrow">Drei's big day begins in…</div><h2>Countdown to Seven</h2><p class="sub">Counting down to January 8 in the UAE.</p><div class="countdown"><div class="fruit f1"><strong id="days">--</strong><span>Days</span></div><div class="fruit f2"><strong id="hours">--</strong><span>Hours</span></div><div class="fruit f3"><strong id="minutes">--</strong><span>Minutes</span></div><div class="fruit f4"><strong id="seconds">--</strong><span>Seconds</span></div></div></div></section>
-<section class="section details center" id="details"><div class="wrap"><div class="eyebrow">Save the date</div><h2>A little party is growing…</h2><p class="sub">Keep this invitation link. The same page will be updated when the final venue and time are ready.</p><div class="cards"><article class="card"><div class="icon">🗓️</div><h3>Date</h3><p>Friday<br><strong>January 8, 2027</strong></p></article><article class="card"><div class="icon">⏰</div><h3>Time</h3><p><strong>To Be Announced</strong><br>More details coming soon.</p></article><article class="card"><div class="icon">📍</div><h3>Venue</h3><p><strong>To Be Announced</strong><br>A special place is being prepared.</p></article></div></div></section>
+<section class="section details center" id="details">
+<div class="wrap"><div class="eyebrow">Save the date</div><h2>The adventure has a new home!</h2><p class="sub">We're celebrating Drei's seventh birthday in a colorful indoor play park. The venue is confirmed, with the party time to follow.</p>
+<div class="cards">
+<article class="card"><div class="icon">🗓️</div><h3>Date</h3><p>Friday<br><strong>January 8, 2027</strong></p></article>
+<article class="card"><div class="icon">⏰</div><h3>Party Time</h3><p><strong>To Be Announced</strong><br>We'll update the invitation when the time is final.</p></article>
+<article class="card"><div class="icon">📍</div><h3>Venue</h3><p><strong>Leo &amp; Loona Kids Park</strong><br>First Floor, Yas Mall<br>Yas Island, Abu Dhabi</p><a class="venue-inline" href="#venue">Photos &amp; directions ↓</a></article>
+</div></div></section>
+<section class="section venue-section" id="venue">
+<div class="wrap">
+<div class="venue-intro"><div><div class="eyebrow">An adventure full of fun</div><h2>We're heading to <em>Leo &amp; Loona!</em></h2><p>Come celebrate with Drei at Leo &amp; Loona Kids Park in Yas Mall — a bright, playful place made for childhood adventures!</p></div><div class="venue-address"><span>📍</span><strong>Leo &amp; Loona Kids Park</strong><small>First Floor (Level 1)<br>Yas Mall, Yas Island<br>Abu Dhabi, UAE</small></div></div>
+<div class="venue-photos">
+<figure class="venue-photo"><img src="https://visitabudhabi.ae/-/media/project/vad/things-to-do/adventure-mfd/theme-parks/adventure-and-theme-parks/leo-and-loona/img_1269.jpg?rev=1271b7af23854bdca9b2ebb375676c40" alt="Leo and Loona colorful entrance at Yas Mall" loading="lazy"><figcaption>Welcome to Leo &amp; Loona <a href="https://visitabudhabi.ae/en/things-to-do/adventure/theme-parks/leo-and-loona" target="_blank" rel="noopener noreferrer">Photo: Experience Abu Dhabi</a></figcaption></figure>
+<figure class="venue-photo"><img src="https://d2z0yci0zsgoy6.cloudfront.net/activities/leo-loona-kids-park-abu-dhabi-4.jpg" alt="Leo and Loona indoor play areas" loading="lazy"><figcaption>Adventure around every corner <a href="https://www.familyaction.ae/activity/leo-loona-kids-park-abu-dhabi" target="_blank" rel="noopener noreferrer">Photo: Family Action</a></figcaption></figure>
+<figure class="venue-photo"><img src="https://hello-park.io/media/pages/projects/leo-loona/2061c7b571-1748351682/img_1680-uluchsheno-um.-shuma-krupnyi-razmer.jpeg" alt="Colorful birthday party room at Leo and Loona" loading="lazy"><figcaption>Party-room inspiration <a href="https://hello-park.io/en/projects/leo-loona" target="_blank" rel="noopener noreferrer">Photo: Hello Park</a></figcaption></figure>
+</div>
+<div class="venue-footer"><p>🎈 <strong>Venue confirmed!</strong> The exact party time and room are still to be announced. Photos illustrate the park; our actual setup may differ.</p><div class="venue-buttons"><a class="btn red" href="https://maps.app.goo.gl/TgmMmjQ1VurzA6Gt9" target="_blank" rel="noopener noreferrer">📍 Directions</a><a class="btn yellow" href="https://leoloona.ae/yasmall/" target="_blank" rel="noopener noreferrer">About the Park</a></div></div>
+</div></section>
 <section class="section grace-section" id="grace" aria-labelledby="grace-title">
   <div class="wrap">
     <div class="grace-card">
@@ -98,7 +141,19 @@
 </section>
 <section class="section dress" id="dress"><div class="wrap dress-grid"><div><div class="eyebrow">Come dressed for the garden</div><h2>Colorful Caterpillar Garden</h2><p style="font-size:1.18rem;line-height:1.65">Wear bright, playful colors inspired by fruit, leaves, flowers and butterflies.</p><div class="palette"><span>❤️ Red</span><span>💚 Green</span><span>💛 Yellow</span><span>💙 Blue</span><span>🧡 Orange</span><span>💜 Purple</span></div><p>Fruit prints, florals, leafy patterns and colorful accessories are welcome. Costumes are optional—bright and cheerful is perfect!</p></div><div class="outfits"><div class="outfit">👕</div><div class="outfit">👗</div><div class="outfit">🌿</div><div class="outfit">🍓</div><div class="outfit">🦋</div><div class="outfit">🍊</div></div></div></section>
 <section class="section journey center" id="journey"><div class="wrap"><div class="eyebrow">Drei's journey to 7</div><h2>Seven years of growing</h2><p class="sub">Every year brought something new—and the biggest little adventure is just beginning.</p><div class="timeline"><div class="step"><b>1</b><small>Wonder</small></div><div class="step"><b>2</b><small>Curiosity</small></div><div class="step"><b>3</b><small>Laughter</small></div><div class="step"><b>4</b><small>Play</small></div><div class="step"><b>5</b><small>Friends</small></div><div class="step"><b>6</b><small>Adventure</small></div><div class="step"><b>7</b><small>Birthday!</small></div></div></div></section>
-<section class="section rsvp" id="rsvp"><div class="wrap"><div class="rsvp-box"><div class="eyebrow">Will you celebrate with us?</div><h2>RSVP</h2><p class="sub">The RSVP form will open together with the final venue and party time. Come back to this same page—nothing else to save.</p><span class="coming">RSVP opening soon 🐛</span></div></div></section>
+<section class="section rsvp" id="rsvp">
+<div class="wrap"><div class="rsvp-box rsvp-box-new"><div class="eyebrow">Come celebrate with Drei!</div><h2>We'd love to see you there</h2>
+<p class="sub">One RSVP per family. Just tell us which children are coming and how many adults will accompany them—no need to list every adult's name.</p>
+<div class="rsvp-fields">
+<div><span>👨‍👩‍👧</span><strong>Parent &amp; children</strong><small>One parent/guardian name, plus children's first names</small></div>
+<div><span>🔢</span><strong>Number attending</strong><small>Number of children and number of adults</small></div>
+<div><span>📧</span><strong>Contact details</strong><small>Parent's mobile number and email address</small></div>
+<div><span>✉️</span><strong>Your RSVP</strong><small>Yes / No / Maybe, with optional dietary notes</small></div>
+</div>
+<div id="rsvpPending"><span class="coming">💌 RSVP form opening soon</span><p class="rsvp-note">We're connecting a private RSVP form that will track each family's response. Return to this same link to RSVP.</p></div>
+<div id="rsvpActive" hidden><a class="btn red" id="rsvpFormLink" href="#" target="_blank" rel="noopener noreferrer">💌 RSVP for Drei's Party</a><p class="rsvp-note">One response per family. You'll receive a copy of your answers once the form's email receipts are enabled.</p></div>
+<p class="rsvp-privacy">🔒 Children's names and parents' contact information will be collected privately—not posted on this website. Email receipts and reminders still need to be configured.</p>
+</div></div></section>
 <section class="section finale power-finale" id="metamorphosis">
  <div class="wrap">
   <span class="power-label">⚡ LEVEL 7 UNLOCKED ⚡</span>
@@ -123,5 +178,13 @@
 <script>
 (async()=>{try{const parts=await Promise.all([1,2,3,4].map(n=>fetch(`assets/drei-${n}.txt`).then(r=>r.text())));document.getElementById('dreiImg').src='data:image/webp;base64,'+parts.join('')}catch(e){console.error(e)}})();
 const target=new Date('2027-01-08T00:00:00+04:00').getTime();function tick(){const d=target-Date.now();if(d<=0){['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='00');return}document.getElementById('days').textContent=Math.floor(d/86400000);document.getElementById('hours').textContent=String(Math.floor(d%86400000/3600000)).padStart(2,'0');document.getElementById('minutes').textContent=String(Math.floor(d%3600000/60000)).padStart(2,'0');document.getElementById('seconds').textContent=String(Math.floor(d%60000/1000)).padStart(2,'0')}tick();setInterval(tick,1000);
+
+/* Organizer-only configuration. Set the public Google Forms responder URL after creating the form. */
+const DREI_RSVP_FORM_URL = "";
+if (DREI_RSVP_FORM_URL && /^https:\/\/(?:docs\.google\.com\/forms|forms\.gle)\//.test(DREI_RSVP_FORM_URL)) {
+ document.getElementById('rsvpFormLink').href = DREI_RSVP_FORM_URL;
+ document.getElementById('rsvpPending').hidden = true;
+ document.getElementById('rsvpActive').hidden = false;
+}
 </script>
 </body></html>
