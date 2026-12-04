@@ -15,8 +15,9 @@ const INVITE_URL = 'https://drei7party.github.io/';
 const COLS = ['Updated at (UAE)', 'Receipt ID', 'Parent email', 'Parent mobile', 'Children first names', 'Children count', 'RSVP', 'Notes', 'Reminder opted in', 'Confirmation emailed', 'Reminder emailed'];
 
 function getRsvpSheet_() {
-  const book = SpreadsheetApp.getActiveSpreadsheet();
-  if (!book) throw new Error('Open your Google Sheet first and create this script from Extensions > Apps Script.');
+  // Works both as a spreadsheet-bound script and as a standalone Apps Script project.
+  // This ID is a locator, not a password. Keep the Sheet's general access RESTRICTED.
+  const book = SpreadsheetApp.openById('1BRIy0lFIcnPgFFin8N9bl_v4eINs4gwXpzlxyqFaoXk');
   let sheet = book.getSheetByName(RSVP_TAB);
   if (!sheet) {
     sheet = book.insertSheet(RSVP_TAB);
