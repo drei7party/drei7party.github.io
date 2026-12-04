@@ -1,7 +1,8 @@
 # Drei's 7th Birthday — Connect private Google Sheet RSVPs
 
 **Birthday website:** https://drei7party.github.io/  
-**Party:** Friday, January 8, 2027, **around 5 PM (tentative)**  
+**Drei's birthday:** Thursday, January 7, 2027  
+**Party:** Friday, January 8, 2027, **10:30 AM–12:30 PM (confirmed)**  
 **Venue:** Leo & Loona Kids Park, Level 1, Yas Mall, Abu Dhabi
 
 This website now has a family RSVP form and an aggregate **children coming / children maybe** display. It deliberately DOES NOT accept submissions until you authorize a private Google Apps Script web app. The Google Apps Script source works with a standalone project created directly at script.google.com or a project opened from the Sheet.
@@ -46,10 +47,22 @@ The code is already configured to use your existing RSVP spreadsheet, even thoug
 - Mail sending has [Google Apps Script daily quotas](https://developers.google.com/apps-script/guides/services/quotas); an acknowledged submission could be saved even if email delivery fails. Check the RSVP spreadsheet if someone reports missing email.
 - Google can change Web App behavior, including anonymous access. Test with a parent/guest not signed into your Google account before distributing the invitation.
 - The live count is not connected until the Web app URL is added to index.html. Dashes (**—**), not fake counts, appear until then.
-- If the actual start time changes from ~5 PM, update the website countdown and `BIRTHDAY_TIME` in the Apps Script, then deploy a new Apps Script version.
+- If the actual start time changes from 10:30 AM–12:30 PM confirmed, update the website countdown and `BIRTHDAY_TIME` in the Apps Script, then deploy a new Apps Script version.
 
 ## Suggested columns
 The backend automatically creates:
 `Updated at (UAE)`, `Receipt ID`, `Parent email`, `Parent mobile`, `Children first names`, `Children count`, `RSVP`, `Notes`, `Reminder opted in`, `Confirmation emailed`, `Reminder emailed`.
 
 Privacy note: children's first names only, not full names, are needed for birthday coordination.
+
+
+## Private RSVP administration — edit, remove, and see the children coming
+
+1. Open the existing spreadsheet and select **RSVP** tab. Row 1 contains the column headings.
+2. **Column E** lists children's first names; **F** is how many children; **G** is their RSVP status (**Yes / Maybe / No**). **C** is their parent's email; **D** their phone.
+3. **Correct mistakes:** edit E (names), F (count), or G (status) directly in the affected row. If you edit child names, update F to match the number of children. The website's public totals recalculate automatically.
+4. **Remove an invalid entry:** select the entire row number on the left and use **Delete row** (not just Clear contents) to avoid empty/partial records. Deleting a record also updates the public totals at the next refresh.
+5. **Let a guest update:** they can submit the form again with the same email. The script updates the existing record instead of adding a duplicate (this is convenient but it does not authenticate ownership of that email).
+6. **Do not publish the spreadsheet**; public website displays only total children Yes and Maybe. Keep phone numbers and children's names private.
+
+**Critical deployment reminder:** Updating `google-apps-script/Code.gs` on GitHub does **not** automatically update Google's deployed Apps Script. After replacing the script content in Google Apps Script with the revised code, select **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**. This keeps the same /exec URL and ensures new confirmation/reminder emails show the confirmed 10:30 AM–12:30 PM schedule. Existing sent emails do not update retroactively.

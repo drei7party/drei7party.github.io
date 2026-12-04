@@ -8,8 +8,8 @@
  * Public GET requests disclose ONLY aggregate child counts or receipt existence.
  */
 const RSVP_TAB = 'RSVP';
-const BIRTHDAY_DATE = 'Friday, January 8, 2027';
-const BIRTHDAY_TIME = 'Around 5:00 PM (tentative — exact time to follow)';
+const BIRTHDAY_DATE = 'Party: Friday, January 8, 2027 (Drei turns 7 on Thursday, January 7)';
+const BIRTHDAY_TIME = '10:30 AM to 12:30 PM (confirmed, UAE time)';
 const LOCATION_NAME = 'Leo & Loona Kids Park, Level 1, Yas Mall, Abu Dhabi';
 const INVITE_URL = 'https://drei7party.github.io/';
 const COLS = ['Updated at (UAE)', 'Receipt ID', 'Parent email', 'Parent mobile', 'Children first names', 'Children count', 'RSVP', 'Notes', 'Reminder opted in', 'Confirmation emailed', 'Reminder emailed'];
@@ -157,8 +157,8 @@ function sendRsvpReminders() {
     if(MailApp.getRemainingDailyQuota()<1)return;
     try {
       MailApp.sendEmail({
-        to:String(email),subject:"Drei's 7th Birthday is almost here! 🐛🎉",
-        body:"Hello!\n\nA little reminder that Drei's 7th birthday is on Friday, January 8, 2027!\n\n"+
+        to:String(email),subject:"Drei's Birthday Celebration at Leo & Loona — January 8! 🐛🎉",
+        body:"Hello!\n\nDrei's 7th birthday is Thursday, January 7, and the party is Friday, January 8, 2027, 10:30 AM–12:30 PM.\n\n"+
           "Venue: "+LOCATION_NAME+"\nTime: "+BIRTHDAY_TIME+"\nYour RSVP: "+attendance+"\nChildren: "+names+"\n\n"+
           "See the invitation for any updates: "+INVITE_URL+"\n\nWe look forward to celebrating with you!\nDrei’s Family"
       });
