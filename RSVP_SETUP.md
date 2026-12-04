@@ -4,7 +4,21 @@
 **Party:** Friday, January 8, 2027, **around 5 PM (tentative)**  
 **Venue:** Leo & Loona Kids Park, Level 1, Yas Mall, Abu Dhabi
 
-This website now has a family RSVP form and an aggregate **children coming / children maybe** display. It deliberately DOES NOT accept submissions until you authorize a private Google Apps Script web app.
+This website now has a family RSVP form and an aggregate **children coming / children maybe** display. It deliberately DOES NOT accept submissions until you authorize a private Google Apps Script web app. The Google Apps Script source works with a standalone project created directly at script.google.com or a project opened from the Sheet.
+
+## Easiest setup if mobile Google Sheets → Extensions → Apps Script fails
+
+The editor may show **"Sorry, the file cannot be opened at the moment"** on mobile browsers. You can bypass the Sheet's Extensions menu entirely:
+
+1. In **Chrome → Desktop site**, visit **https://script.google.com/home** (same Google account that owns/edits the spreadsheet).
+2. Choose **New project**. Name it **Drei RSVP**.
+3. Replace the default `Code.gs` with the full code in **[google-apps-script/Code.gs](google-apps-script/Code.gs)**.
+4. Click **Save**, select **setupRsvpSheet**, then **Run** and authorize.
+5. Deploy as a **Web app**, Execute as **Me**, Who has access **Anyone**; send the final `/exec` link here.
+
+The code is already configured to use your existing RSVP spreadsheet, even though this new script is a standalone project. **Keep the spreadsheet's sharing restricted.**
+
+---
 
 ## One-time setup using your EXISTING Google spreadsheet (no new sheet required)
 
