@@ -1,8 +1,8 @@
 # Drei's 7th Birthday — Connect private Google Sheet RSVPs
 
 **Birthday website:** https://drei7party.github.io/  
-**Drei's birthday:** Thursday, January 7, 2027  
-**Party:** Friday, January 8, 2027, **10:30 AM–12:30 PM (confirmed)**  
+**Drei's birthday:** Friday, January 8, 2027  
+**Party:** Saturday, January 9, 2027, **10:30 AM–12:30 PM (confirmed)**  
 **Venue:** Leo & Loona Kids Park, Level 1, Yas Mall, Abu Dhabi
 
 This website now has a family RSVP form and an aggregate **children coming / children maybe** display. It deliberately DOES NOT accept submissions until you authorize a private Google Apps Script web app. The Google Apps Script source works with a standalone project created directly at script.google.com or a project opened from the Sheet.
@@ -29,7 +29,7 @@ The code is already configured to use your existing RSVP spreadsheet, even thoug
 4. Click **Save**. From the function dropdown at the top, select **setupRsvpSheet**, click **Run**, and approve the Google permission requests. This creates an **RSVP** tab inside your existing spreadsheet (and doesn't overwrite the other tabs).
 5. Click **Deploy → New deployment → Select type: Web app**. Set **Execute as: Me**, **Who has access: Anyone**. Click **Deploy** and authorize if asked.
 6. Copy the **Web app URL ending in `/exec`**. This is the only link needed to finish the website connection. You can send it in ChatGPT and the website can be updated directly, or replace the empty string in the website's `index.html` at `const DREI_RSVP_WEBAPP_URL = "";` and commit to main.
-7. To enable the **January 6, 2027 email reminder**, return to the Apps Script editor, select **installReminderTrigger**, click **Run**, and approve the permissions. This installs one daily trigger, but emails are sent only on January 6, 2027 to parents who opted in.
+7. To enable the **January 7, 2027 email reminder**, return to the Apps Script editor, select **installReminderTrigger**, click **Run**, and approve the permissions. This installs one daily trigger, but emails are sent only on January 7, 2027 to parents who opted in.
 
 ### How RSVP works
 - Families select **Yes / Maybe / No**.
@@ -89,6 +89,6 @@ https://docs.google.com/spreadsheets/d/1BRIy0lFIcnPgFFin8N9bl_v4eINs4gwXpzlxyqFa
 
 ### Confirmed timing
 
-- Drei's actual birthday: Thursday, **January 7, 2027**. The website countdown ends at midnight UAE time on January 7.
-- Leo & Loona party: Friday, **January 8, 2027, 10:30 AM–12:30 PM**.
+- Drei's actual birthday: Thursday, **January 8, 2027**. The website countdown ends at midnight UAE time on January 8.
+- Leo & Loona party: Friday, **January 9, 2027, 10:30 AM–12:30 PM**.
 - IMPORTANT: GitHub's `google-apps-script/Code.gs` source now contains the correct confirmed time, but updating the GitHub source does **not** change the already deployed Google Apps Script. In your Apps Script project, update `BIRTHDAY_DATE` and `BIRTHDAY_TIME` at the top of `Code.gs`, then **Deploy → Manage deployments → Edit → New version → Deploy** to ensure email confirmations/reminders show the new time. The web app `/exec` URL usually remains the same if you edit the existing deployment.
