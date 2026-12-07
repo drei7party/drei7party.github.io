@@ -397,19 +397,19 @@ async function refreshRsvpCounts(){
  if(!rsvpReady)return;
  try{
   const d=await rsvpJsonp('counts');
-  if(!Number.isFinite(Number(d.coming))||!Number.isFinite(Number(d.maybe)))throw Error('Missing numbers');
+  if(d.error||!Number.isFinite(Number(d.coming))||!Number.isFinite(Number(d.maybe)))throw Error('Missing numbers');
   document.getElementById('confirmedKids').textContent=Number(d.coming);
   document.getElementById('maybeKids').textContent=Number(d.maybe);
   document.getElementById('rsvpStatsNote').textContent='Live child headcount · Updated automatically';
  }catch(e){
-  document.getElementById('rsvpStatsNote').textContent='Headcount temporarily unavailable · Your RSVP form may still work';
+  document.getElementById('rsvpStatsNote').textContent='Live totals cannot load in this browser right now. RSVP confirmations are sent by email.';
  }
 }
 function delay(ms){return new Promise(ok=>setTimeout(ok,ms))}
 async function waitForReceipt(id){
- for(const wait of [900,1500,2300,3500,4500]){
+ for(const wait of [700,1100,2000]){
   await delay(wait);
-  try{const data=await rsvpJsonp('status',{id},7500);if(data.received===true)return true}catch(e){}
+  try{const data=await rsvpJsonp('status',{id},4500);if(data.received===true)return true}catch(e){}
  }
  return false;
 }
@@ -419,10 +419,35 @@ if(rsvpReady){
  setRsvpFeedback('Your RSVP will be stored privately. We will email you a confirmation when it is received.');
  refreshRsvpCounts();
  setInterval(refreshRsvpCounts,90000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshRsvpCounts()});
+}
+// Track an unresolved receipt in memory so a verification failure cannot
+// accidentally cause a second RSVP submission and another email.
+let pendingReceiptId=null;
+function showPendingReceipt(){
+ submitBtn.textContent='🔎 Check RSVP status (no resubmission)';
+ setRsvpFeedback('Your RSVP may already have been saved, but this browser could not verify it. If you received a confirmation email, you are registered — please do not send it again. This button only checks your original RSVP; it never sends another response.');
+}
+function showSavedReceipt(){
+ pendingReceiptId=null;
+ rsvpForm.reset();
+ updateAttendanceFields();
+ submitBtn.textContent='💌 Send our RSVP';
+ setRsvpFeedback('✅ Your RSVP is confirmed in our Google Sheet! Check your email for the confirmation.','success');
+ refreshRsvpCounts();
 }
 rsvpForm.addEventListener('submit',async e=>{
  e.preventDefault();
  if(!rsvpReady){setRsvpFeedback('RSVP registration is not connected yet. Please return when the form is activated.','error');return;}
+ if(pendingReceiptId){
+  submitBtn.disabled=true;submitBtn.textContent='Checking previous RSVP…';
+  try{
+   if(await waitForReceipt(pendingReceiptId))showSavedReceipt();
+   else showPendingReceipt();
+  }catch(err){showPendingReceipt()}
+  finally{submitBtn.disabled=false}
+  return;
+ }
  const status=rsvpForm.querySelector('input[name="attendance"]:checked')?.value;
  if(!status){setRsvpFeedback('Please select Yes, Maybe or No.','error');return;}
  const names=status==='No'?[]:countedNames();
@@ -442,8 +467,9 @@ rsvpForm.addEventListener('submit',async e=>{
   reminder:document.getElementById('rsvpRemind').checked,
   honey:document.getElementById('rsvpWebsite').value
  };
+ pendingReceiptId=id;
  submitBtn.disabled=true;submitBtn.textContent='Sending your RSVP…';
- setRsvpFeedback('Sending securely to the family RSVP spreadsheet and checking for confirmation…');
+ setRsvpFeedback('Sending to the private RSVP spreadsheet. Please look out for a confirmation email.');
  try{
   await fetch(DREI_RSVP_WEBAPP_URL,{
    method:'POST',mode:'no-cors',redirect:'follow',
@@ -451,15 +477,11 @@ rsvpForm.addEventListener('submit',async e=>{
    body:JSON.stringify(payload)
   });
   const received=await waitForReceipt(id);
-  if(!received)throw Error('RSVP not verified');
-  rsvpForm.reset();
-  updateAttendanceFields();
-  submitBtn.textContent='💌 Send our RSVP';
-  setRsvpFeedback('✅ RSVP saved! A confirmation email should arrive soon. Need to change plans? Submit again using the same email.','success');
-  refreshRsvpCounts();
+  if(received)showSavedReceipt();
+  else showPendingReceipt();
  }catch(err){
-  submitBtn.textContent='💌 Try sending again';
-  setRsvpFeedback('We could not verify this RSVP in the spreadsheet. Please check your email for a confirmation before trying again.','error');
+  // Cross-origin browser errors cannot prove that Google rejected the POST.
+  showPendingReceipt();
  }finally{submitBtn.disabled=false}
 });
 updateAttendanceFields();
