@@ -8,8 +8,8 @@
  * Public GET requests disclose ONLY aggregate child counts or receipt existence.
  */
 const RSVP_TAB = 'RSVP';
-const BIRTHDAY_DATE = 'Party: Saturday, January 9, 2027 (Drei turns 7 on Friday, January 8)';
-const BIRTHDAY_TIME = '10:00 AM to 12:30 PM (arrive/play from 10:00 AM; room celebration starts 10:30 AM, UAE time)';
+const BIRTHDAY_DATE = "Saturday, January 9, 2027 (Drei's birthday is Friday, January 8)";
+const BIRTHDAY_TIME = '10:00 AM–12:30 PM (guest arrival & play from 10:00 AM; party-room celebration begins at 10:30 AM, UAE time)';
 const LOCATION_NAME = 'Leo & Loona Kids Park, Level 1, Yas Mall, Abu Dhabi';
 const INVITE_URL = 'https://drei7party.github.io/';
 const COLS = ['Updated at (UAE)', 'Receipt ID', 'Parent email', 'Parent mobile', 'Children first names', 'Children count', 'RSVP', 'Notes', 'Reminder opted in', 'Confirmation emailed', 'Reminder emailed'];
@@ -118,17 +118,17 @@ function doPost(e) {
     if(!alreadyReceived && MailApp.getRemainingDailyQuota()>0) {
       const heading=attendance==='Yes'?'We are excited to celebrate with you!':attendance==='Maybe'?'Thanks for keeping us posted!':'Thanks for letting us know!';
       const body='Hello!\n\n'+heading+'\n\n'+
-        "Drei's 7th Birthday — RSVP received\n"+
+        "Drei's 7th Birthday — RSVP confirmation\n"+
         'Reply: '+attendance+'\n'+
         (count?'Children: '+children.join(', ')+' ('+count+')\n':'')+
-        'Date: '+BIRTHDAY_DATE+'\n'+
-        'Time: '+BIRTHDAY_TIME+'\n'+
+        'Party date: '+BIRTHDAY_DATE+'\n'+
+        'Party time: '+BIRTHDAY_TIME+'\n'+
         'Venue: '+LOCATION_NAME+'\n'+
         'Party page: '+INVITE_URL+'\n\n'+
         'If your plans change, submit the same form using this email address to update your response.\n\n'+
         'With love,\nDrei’s Family';
       try {
-        MailApp.sendEmail({to:email,subject:"We received your RSVP — Drei's 7th Birthday",body:body,name:"Drei's Birthday"});
+        MailApp.sendEmail({to:email,subject:"RSVP Received — Drei's Party, Sat Jan 9 at 10 AM",body:body,name:"Drei's Birthday"});
         getRsvpSheet_().getRange(targetRow,10).setValue('Yes');
       } catch(mailErr) { console.error('Confirmation email error: '+mailErr); }
     }
