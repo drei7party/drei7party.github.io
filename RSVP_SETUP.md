@@ -2,7 +2,7 @@
 
 **Birthday website:** https://drei7party.github.io/  
 **Drei's birthday:** Friday, January 8, 2027  
-**Party:** Saturday, January 9, 2027, **10:30 AM–12:30 PM (confirmed)**  
+**Party:** Saturday, January 9, 2027, **10:00 AM–12:30 PM (room celebration begins 10:30 AM) (confirmed)**  
 **Venue:** Leo & Loona Kids Park, Level 1, Yas Mall, Abu Dhabi
 
 This website now has a family RSVP form and an aggregate **children coming / children maybe** display. It deliberately DOES NOT accept submissions until you authorize a private Google Apps Script web app. The Google Apps Script source works with a standalone project created directly at script.google.com or a project opened from the Sheet.
@@ -47,7 +47,7 @@ The code is already configured to use your existing RSVP spreadsheet, even thoug
 - Mail sending has [Google Apps Script daily quotas](https://developers.google.com/apps-script/guides/services/quotas); an acknowledged submission could be saved even if email delivery fails. Check the RSVP spreadsheet if someone reports missing email.
 - Google can change Web App behavior, including anonymous access. Test with a parent/guest not signed into your Google account before distributing the invitation.
 - The live count is not connected until the Web app URL is added to index.html. Dashes (**—**), not fake counts, appear until then.
-- If the actual start time changes from 10:30 AM–12:30 PM confirmed, update the website countdown and `BIRTHDAY_TIME` in the Apps Script, then deploy a new Apps Script version.
+- If the actual start time changes from 10:00 AM–12:30 PM (room celebration begins 10:30 AM) confirmed, update the RSVP/email script's `BIRTHDAY_TIME` (keep the birthday countdown on January 8) in the Apps Script, then deploy a new Apps Script version.
 
 ## Suggested columns
 The backend automatically creates:
@@ -65,7 +65,7 @@ Privacy note: children's first names only, not full names, are needed for birthd
 5. **Let a guest update:** they can submit the form again with the same email. The script updates the existing record instead of adding a duplicate (this is convenient but it does not authenticate ownership of that email).
 6. **Do not publish the spreadsheet**; public website displays only total children Yes and Maybe. Keep phone numbers and children's names private.
 
-**Critical deployment reminder:** Updating `google-apps-script/Code.gs` on GitHub does **not** automatically update Google's deployed Apps Script. After replacing the script content in Google Apps Script with the revised code, select **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**. This keeps the same /exec URL and ensures new confirmation/reminder emails show the confirmed 10:30 AM–12:30 PM schedule. Existing sent emails do not update retroactively.
+**Critical deployment reminder:** Updating `google-apps-script/Code.gs` on GitHub does **not** automatically update Google's deployed Apps Script. After replacing the script content in Google Apps Script with the revised code, select **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**. This keeps the same /exec URL and ensures new confirmation/reminder emails show the confirmed 10:00 AM–12:30 PM (room celebration begins 10:30 AM) schedule. Existing sent emails do not update retroactively.
 
 
 ## Organizer: see, edit and delete guest RSVPs
@@ -89,6 +89,6 @@ https://docs.google.com/spreadsheets/d/1BRIy0lFIcnPgFFin8N9bl_v4eINs4gwXpzlxyqFa
 
 ### Confirmed timing
 
-- Drei's actual birthday: Thursday, **January 8, 2027**. The website countdown ends at midnight UAE time on January 8.
-- Leo & Loona party: Friday, **January 9, 2027, 10:30 AM–12:30 PM**.
+- Drei's actual birthday: Friday, **January 8, 2027**. The website countdown ends at midnight UAE time on January 8.
+- Leo & Loona party: Saturday, **January 9, 2027, 10:00 AM–12:30 PM (room celebration begins 10:30 AM)**.
 - IMPORTANT: GitHub's `google-apps-script/Code.gs` source now contains the correct confirmed time, but updating the GitHub source does **not** change the already deployed Google Apps Script. In your Apps Script project, update `BIRTHDAY_DATE` and `BIRTHDAY_TIME` at the top of `Code.gs`, then **Deploy → Manage deployments → Edit → New version → Deploy** to ensure email confirmations/reminders show the new time. The web app `/exec` URL usually remains the same if you edit the existing deployment.

@@ -9,7 +9,7 @@
  */
 const RSVP_TAB = 'RSVP';
 const BIRTHDAY_DATE = 'Party: Saturday, January 9, 2027 (Drei turns 7 on Friday, January 8)';
-const BIRTHDAY_TIME = '10:30 AM to 12:30 PM (confirmed, UAE time)';
+const BIRTHDAY_TIME = '10:00 AM to 12:30 PM (arrive/play from 10:00 AM; room celebration starts 10:30 AM, UAE time)';
 const LOCATION_NAME = 'Leo & Loona Kids Park, Level 1, Yas Mall, Abu Dhabi';
 const INVITE_URL = 'https://drei7party.github.io/';
 const COLS = ['Updated at (UAE)', 'Receipt ID', 'Parent email', 'Parent mobile', 'Children first names', 'Children count', 'RSVP', 'Notes', 'Reminder opted in', 'Confirmation emailed', 'Reminder emailed'];
@@ -158,7 +158,7 @@ function sendRsvpReminders() {
     try {
       MailApp.sendEmail({
         to:String(email),subject:"Drei's Birthday Celebration at Leo & Loona — January 9! 🐛🎉",
-        body:"Hello!\n\nDrei's 7th birthday is Friday, January 8, and the party is Saturday, January 9, 2027, 10:30 AM–12:30 PM.\n\n"+
+        body:"Hello!\n\nDrei's 7th birthday is Friday, January 8, and the party is Saturday, January 9, 2027, 10:00 AM–12:30 PM. Children can enjoy the play area from 10:00 AM; the room celebration starts at 10:30 AM.\n\n"+
           "Venue: "+LOCATION_NAME+"\nTime: "+BIRTHDAY_TIME+"\nYour RSVP: "+attendance+"\nChildren: "+names+"\n\n"+
           "See the invitation for any updates: "+INVITE_URL+"\n\nWe look forward to celebrating with you!\nDrei’s Family"
       });
