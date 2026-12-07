@@ -164,6 +164,28 @@
 
 .party-day-notice{max-width:760px;text-align:center;margin:0 auto 25px;background:#fff6d2;border:2px dashed #deb953;padding:12px 18px;border-radius:18px;font-weight:900;color:#3d6542}.party-day-notice strong{color:#d74035}
 
+
+/* Gifts: optional, cheerful storybook suggestions given by Drei himself */
+.gifts-section{background:radial-gradient(circle at 9% 13%,rgba(252,210,69,.24),transparent 29%),radial-gradient(circle at 93% 85%,rgba(92,173,103,.14),transparent 31%),#fffdf3;position:relative;overflow:hidden}
+.gifts-section:before,.gifts-section:after{position:absolute;pointer-events:none;font-size:5.5rem;opacity:.17}
+.gifts-section:before{content:"🍃";left:-28px;top:16px;transform:rotate(-22deg)}
+.gifts-section:after{content:"🍓";right:-20px;bottom:15px;transform:rotate(12deg)}
+.gifts-intro{text-align:center;max-width:790px;margin:0 auto 31px}
+.gifts-section .eyebrow{color:#318743}
+.gifts-section h2{margin:12px 0 17px}
+.gifts-intro p{font-size:1.08rem;line-height:1.7;color:#52684e}
+.gifts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:21px}
+.gift-card{border:3px solid #d9e4b7;border-radius:29px;padding:29px 24px 31px;text-align:center;background:#fff;box-shadow:0 11px 0 rgba(108,133,62,.07),0 17px 33px rgba(75,96,36,.08);min-width:0}
+.gift-books{border-color:#f2d78f;background:linear-gradient(180deg,#fff8dd,#fff 52%)}
+.gift-caterpillar{border-color:#c6dfa2;background:linear-gradient(180deg,#f1fadd,#fff 52%)}
+.gift-robux{border-color:#c5dcef;background:linear-gradient(180deg,#eaf5ff,#fff 52%)}
+.gift-picture{display:grid;place-items:center;font-size:3.2rem;margin:0 auto 14px;width:95px;height:95px;border-radius:45% 55% 50% 48%;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 2px rgba(107,131,80,.13)}
+.gift-label{color:#677e63;text-transform:uppercase;font-size:.68rem;letter-spacing:.13em;font-weight:1000;margin-bottom:8px}
+.gift-card h3{margin:0 auto 11px;color:#286e3a;font-size:clamp(1.18rem,2vw,1.42rem);line-height:1.28}
+.gift-card p{font-size:.96rem;line-height:1.65;color:#516151;margin:0 auto;max-width:270px}
+.gifts-no-pressure{text-align:center;margin:31px auto 0;padding:17px 22px;max-width:780px;font-size:.96rem;line-height:1.65;background:#f7f5dc;border:2px dashed #d7d99e;border-radius:22px;color:#55633e}
+.gifts-no-pressure strong{color:#266e3b}
+@media(max-width:780px){.gifts-grid{grid-template-columns:1fr;max-width:520px;margin:auto;gap:17px}.gift-card{padding:23px 22px}.gifts-intro p{font-size:1rem}}
 </style>
 </head>
 <body>
@@ -243,6 +265,36 @@
  <p class="rsvp-privacy">🔒 Only total numbers of children are shown publicly. Their names, your phone number and email will be stored privately for this birthday celebration. You'll be able to update your RSVP using the same email.</p>
 </div>
 </div>
+</section>
+<section class="section gifts-section" id="gifts" aria-labelledby="gifts-heading">
+  <div class="wrap">
+    <div class="gifts-intro">
+      <div class="eyebrow">A little something about Drei 🎁</div>
+      <h2 id="gifts-heading">What Makes Drei Smile?</h2>
+      <p>Having you celebrate with us is already the best gift! 💚 But for those who have been asking, Drei shared a few of his favorite things.</p>
+    </div>
+    <div class="gifts-grid">
+      <article class="gift-card gift-books">
+        <div class="gift-picture" aria-hidden="true">📚</div>
+        <div class="gift-label">For his love of stories</div>
+        <h3>Eric Carle Books</h3>
+        <p>Any Eric Carle storybook — a new colorful world for Drei to explore, one page at a time.</p>
+      </article>
+      <article class="gift-card gift-caterpillar">
+        <div class="gift-picture" aria-hidden="true">🐛</div>
+        <div class="gift-label">For his playful imagination</div>
+        <h3>Very Hungry Caterpillar Toys</h3>
+        <p>Story-inspired plushies, puzzles or playful little surprises featuring his favorite caterpillar.</p>
+      </article>
+      <article class="gift-card gift-robux">
+        <div class="gift-picture" aria-hidden="true">🎮</div>
+        <div class="gift-label">For his gaming adventures</div>
+        <h3>Roblox Gift Cards (Robux)</h3>
+        <p>For Drei to enjoy some extra adventures and creativity in Roblox.</p>
+      </article>
+    </div>
+    <p class="gifts-no-pressure">✨ Just a few ideas from the birthday boy — <strong>gifts are absolutely optional.</strong> We'd be delighted simply to celebrate with you!</p>
+  </div>
 </section>
 <section class="section finale power-finale" id="metamorphosis">
  <div class="wrap">
